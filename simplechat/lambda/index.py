@@ -192,9 +192,9 @@ def lambda_handler(event, context):
         request_payload = {
             "messages": bedrock_messages,
             "inferenceConfig": {
-                "maxTokens": 512,
+                "maxTokens": 1024,
                 "stopSequences": [],
-                "temperature": 0.7,
+                "temperature": 1.0,
                 "topP": 0.9
             }
         }
