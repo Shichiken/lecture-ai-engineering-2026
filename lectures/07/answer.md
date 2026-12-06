@@ -5,19 +5,92 @@
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
 - STEP 3 の plan の最後の行：
+Plan: 36 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + api_gateway_url            = (known after apply)
+  + aws_account_id             = "<ACCOUNT_ID>"
+  + aws_region                 = "us-east-1"
+  + chat_api_endpoint          = (known after apply)
+  + chat_lambda_function_name  = "simplechat-chat"
+  + cloudfront_distribution_id = (known after apply)
+  + cloudfront_url             = (known after apply)
+  + model_id                   = "us.amazon.nova-lite-v1:0"
+  + user_pool_client_id        = (known after apply)
+  + user_pool_id               = (known after apply)
+  + website_bucket_name        = (known after apply)
+
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
-```text
-
 ```
+  # aws_lambda_permission.api_gateway will be created
+  + resource "aws_lambda_permission" "api_gateway" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "simplechat-chat"
+      + id                  = (known after apply)
+      + principal           = "apigateway.amazonaws.com"
+      + region              = "us-east-1"
+      + source_arn          = (known after apply)
+      + statement_id        = "AllowAPIGatewayInvoke"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # aws_s3_bucket.website will be created
+
+
 
 - STEP 4 の apply の最後の行：
+Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+api_gateway_url = "https://mwl0fldrpb.execute-api.us-east-1.amazonaws.com/prod/"
+aws_account_id = "113983761335"
+aws_region = "us-east-1"
+chat_api_endpoint = "https://mwl0fldrpb.execute-api.us-east-1.amazonaws.com/prod/chat"
+chat_lambda_function_name = "simplechat-chat"
+cloudfront_distribution_id = "E284K3XTW8UTZX"
+cloudfront_url = "https://d3e4ghw3ogcaty.cloudfront.net"
+model_id = "us.amazon.nova-lite-v1:0"
+user_pool_client_id = "53hkn5nccihbjf2ps4r0aumdkg"
+user_pool_id = "us-east-1_NavO9MnoS"
+website_bucket_name = "simplechat-web-f8e952809a96c64e3be42772aa"
+api_gateway_url = "https://mwl0fldrpb.execute-api.us-east-1.amazonaws.com/prod/"
+aws_account_id = "113983761335"
+aws_region = "us-east-1"
+chat_api_endpoint = "https://mwl0fldrpb.execute-api.us-east-1.amazonaws.com/prod/chat"
+chat_lambda_function_name = "simplechat-chat"
+cloudfront_distribution_id = "E284K3XTW8UTZX"
+cloudfront_url = "https://d3e4ghw3ogcaty.cloudfront.net"
+model_id = "us.amazon.nova-lite-v1:0"
+user_pool_client_id = "53hkn5nccihbjf2ps4r0aumdkg"
+user_pool_id = "us-east-1_NavO9MnoS"
+website_bucket_name = "simplechat-web-f8e952809a96c64e3be42772aa"
+
+
 - STEP 4 の `cloudfront_distribution_id`：
+cloudfront_distribution_id = "E284K3XTW8UTZX"
+
 - STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+HTTP/2 401 
+content-type: application/json
+content-length: 26
+date: Sun, 06 Dec 2026 14:18:55 GMT
+x-amz-apigw-id: H95AiEvWoAMEBAw=
+x-amzn-requestid: 706e79f0-e2c3-4d34-b8ef-c92228c744b7
+access-control-allow-origin: *
+access-control-allow-headers: Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token
+x-amzn-errortype: UnauthorizedException
+x-cache: Error from cloudfront
+via: 1.1 c1c312bf7514620980a926e8a6359b16.cloudfront.net (CloudFront)
+x-amz-cf-pop: SIN2-P9
+x-amz-cf-id: lLElvBP0UaB6mfkhgjHJqU_vaJbPmvENy62n20z-7HwVQ3RXobUNDw==
+{"message":"Unauthorized"}
+
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+--filter-pattern '?"Using model" ?"Bedrock response" ?REPORT'
 ```
 
 - 気づき・疑問：
